@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dzikir Digital</title>
+
+<style>
+:root{
+  --emas:#d4af37;
+  --hijau:#1f6b42;
+  --bg-terang:linear-gradient(180deg,#f6f1d3 0%,#bfae70 40%,#1f6b42 100%);
+  --bg-gelap:linear-gradient(180deg,#0f1f17,#143828,#000);
+}
+menu{
+  padding-top:40px;
+}
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:var(--bg-terang);
+  color:#fff;
+  transition:.4s;
+}
+body.dark{background:var(--bg-gelap)}
+
+.page{display:none;min-height:100vh;padding:20px;text-align:center}
+
+.card{
+  background:rgba(0,0,0,.25);
+  backdrop-filter:blur(12px);
+  padding:22px;
+  border-radius:26px;
+  max-width:480px;
+  margin:20px auto;
+  border:1px solid rgba(212,175,55,.4);
+}
+
+h1,h2,h3{color:var(--emas)}
+
+.btn{
+  width:100%;
+  padding:14px;
+  margin:10px 0;
+  border-radius:30px;
+  border:none;
+  font-weight:bold;
+  background:linear-gradient(135deg,var(--hijau),var(--emas));
+  color:white;
+}
+
+.toggle{
+  position:fixed;
+  top:14px;
+  right:14px;
+  padding:10px 16px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--hijau),var(--emas));
+  color:white;
+  border:none;
+  z-index:99;
+}
+
+.logo{font-size:56px}
+#page1{display:flex;align-items:center;justify-content:center}
+
+#count{font-size:72px;color:var(--emas)}
+select{width:90%;padding:12px;border-radius:14px}
+
+.doa{text-align:left;margin-bottom:34px}
+.arab{font-size:20px;line-height:2;text-align:right}
+.latin{font-style:italic;opacity:.9}
+.arti{font-size:14px;opacity:.85}
+
+/* INFO APK PINDAH KE POJOK ATAS */
+.info-btn{
+  position:fixed;
+  top:14px;
+  left:14px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:none;
+  font-size:20px;
+  font-weight:bold;
+  background:linear-gradient(135deg,var(--emas),var(--hijau));
+  color:white;
+  z-index:99;
+}
+
+.info-popup{
+  display:none;
+  position:fixed;
+  top:70px;
+  left:20px;
+  max-width:260px;
+  background:rgba(0,0,0,.9);
+  backdrop-filter:blur(10px);
+  border-radius:18px;
+  padding:16px;
+  font-size:14px;
+  text-align:left;
+  border:1px solid rgba(212,175,55,.5);
+}
+
+.sholat-item{
+  display:flex;justify-content:space-between;
+  padding:18px 22px;margin:14px 0;
+  border-radius:30px;
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(0,0,0,.3));
+}
+.sholat-item b{color:var(--emas)}
+</style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleMode()">🌙 / ☀️</button>
+
+<!-- PAGE 1 -->
+  <!-- LOGIN -->
+<div id="login" class="page">
+  <div class="card">
+    <h2>Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email"
+      style="width:90%;padding:12px;border-radius:14px"><br><br>
+
+    <input id="loginPassword" type="password" placeholder="Password"
+      style="width:90%;padding:12px;border-radius:14px"><br><br>
+
+    <button class="btn" onclick="login()">Masuk</button>
+
+    <p>
+      Belum punya akun?
+      <b onclick="showPage('register')" style="cursor:pointer">Daftar</b>
+    </p>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="page">
+  <div class="card">
+    <h2>Daftar</h2>
+    <input id="regEmail" type="email" placeholder="Email"
+      style="width:90%;padding:12px;border-radius:14px"><br><br>
+
+    <input id="regPassword" type="password" placeholder="Password (min 6)"
+      style="width:90%;padding:12px;border-radius:14px"><br><br>
+
+    <button class="btn" onclick="register()">Daftar</button>
+
+    <p>
+      Sudah punya akun?
+      <b onclick="showPage('login')" style="cursor:pointer">Login</b>
+    </p>
+  </div>
+</div>
+<div id="page1" class="page" style="display:flex">
+  <div class="card">
+    <div class="logo">﷽</div>
+    <h1>Dzikir Digital</h1>
+    <p>“Alaa bidzikrillaahi tathma’innul quluub”</p>
+    <button class="btn" onclick="showPage('menu')">Mulai</button>
+  </div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="page">
+  <h1>Menu Utama</h1>
+  <div class="card">
+    <button class="btn" onclick="showPage('dzikir')">📿 Dzikir</button>
+    <button class="btn" onclick="showPage('doa')">🤲 Doa Harian</button>
+    <button class="btn" onclick="showPage('sholat')">🕌 Jadwal Sholat</button>
+    <button class="btn" onclick="showPage('page1')">⬅️ Kembali</button>
+  </div>
+
+  <!-- INFO APK -->
+  <button class="info-btn" onclick="toggleInfo()">i</button>
+  <div id="infoApp" class="info-popup">
+    <b style="color:var(--emas)">Dzikir Digital</b><br><br>
+    Versi 1.0<br><br>
+    Aplikasi dzikir & doa islami lengkap.<br><br>
+    ✨ Fitur:
+    <ul>
+      <li>Dzikir digital target</li>
+      <li>Doa harian lengkap</li>
+      <li>Jadwal sholat</li>
+      <li>Dark mode</li>
+    </ul>
+    © 2026
+  </div>
+</div>
+
+<!-- DZIKIR -->
+<div id="dzikir" class="page">
+  <h1>Dzikir</h1>
+  <div class="card">
+    <select id="target">
+      <option value="33">33x</option>
+      <option value="99">99x</option>
+      <option value="100">100x</option>
+    </select>
+    <div id="count">0</div>
+    <button class="btn" onclick="tambah()">➕ Dzikir</button>
+    <button class="btn" onclick="reset()">🔄 Reset</button>
+    <button class="btn" onclick="showPage('menu')">⬅️ Menu</button>
+  </div>
+</div>
+
+<!-- DOA LENGKAP -->
+<div id="doa" class="page">
+  <h1>Doa Harian Lengkap</h1>
+  <div class="card">
+
+    <div class="doa">
+      <h3>Doa Sebelum Belajar</h3>
+      <div class="arab">اللَّهُمَّ زِدْنِي عِلْمًا وَارْزُقْنِي فَهْمًا وَاجْعَلْنِي مِنَ الصَّالِحِينَ</div>
+      <div class="latin">Allahumma zidnii ‘ilman warzuqnii fahman waj‘alnii minash-shaalihiin</div>
+      <div class="arti">Ya Allah, tambahkanlah aku ilmu, pemahaman, dan jadikan aku orang shalih.</div>
+    </div>
+
+    <div class="doa">
+      <h3>Doa Bangun Tidur</h3>
+      <div class="arab">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</div>
+      <div class="latin">Alhamdulillaahil ladzii ahyaanaa ba‘da maa amaatanaa wa ilaihin-nusyuur</div>
+      <div class="arti">Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami dan kepada-Nya kami dibangkitkan.</div>
+    </div>
+
+    <div class="doa">
+      <h3>Doa Masuk Rumah</h3>
+      <div class="arab">اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ</div>
+      <div class="latin">Allahumma innii as-aluka khairal mauliji wa khairal makhraji</div>
+      <div class="arti">Ya Allah, aku memohon kepada-Mu sebaik-baik tempat masuk dan keluar.</div>
+    </div>
+
+    <div class="doa">
+      <h3>Doa Sebelum Tidur</h3>
+      <div class="arab">بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ</div>
+      <div class="latin">Bismikallaahumma ahyaa wa amuut</div>
+      <div class="arti">Dengan nama-Mu ya Allah aku hidup dan aku mati.</div>
+    </div>
+
+    <button class="btn" onclick="showPage('menu')">⬅️ Menu</button>
+  </div>
+</div>
+
+<!-- SHOLAT -->
+<div id="sholat" class="page">
+  <h1>Jadwal Sholat</h1>
+  <div class="card">
+    <div class="sholat-item"><span>Subuh</span><b>04.30</b></div>
+    <div class="sholat-item"><span>Dzuhur</span><b>12.00</b></div>
+    <div class="sholat-item"><span>Ashar</span><b>15.15</b></div>
+    <div class="sholat-item"><span>Maghrib</span><b>18.10</b></div>
+    <div class="sholat-item"><span>Isya</span><b>19.20</b></div>
+    <button class="btn" onclick="showPage('menu')">⬅️ Menu</button>
+  </div>
+</div>
+
+<audio id="targetSound">
+  <source src="https://assets.mixkit.co/active_storage/sfx/2575/2575-preview.mp3">
+</audio>
+
+<script>
+const pages=document.querySelectorAll('.page');
+function showPage(id){
+  pages.forEach(p=>p.style.display="none");
+  document.getElementById(id).style.display="block";
+}
+function toggleMode(){document.body.classList.toggle("dark")}
+
+let count=0;
+function tambah(){
+  count++;
+  count>=target.value&&(targetSound.play(),navigator.vibrate(300),reset());
+  document.getElementById("count").innerText=count;
+}
+function reset(){count=0;document.getElementById("count").innerText=0}
+
+function toggleInfo(){
+  const i=document.getElementById("infoApp");
+  i.style.display=i.style.display==="block"?"none":"block";
+}
+</script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyD08jmNamclKlq4mqTCSt4vVTk9U0_ZU1M",
+    authDomain: "dzikir-login.firebaseapp.com",
+    projectId: "dzikir-login",
+    storageBucket: "dzikir-login.firebasestorage.app",
+    messagingSenderId: "1004570995874",
+    appId: "1:1004570995874:web:a951ad6f222ae420d9fbfb"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  console.log("Firebase siap dipakai");
+  function register(){
+  const email = regEmail.value;
+  const password = regPassword.value;
+
+  auth.createUserWithEmailAndPassword(email, password)
+    .then(() => {
+      alert("Daftar berhasil");
+      showPage('menu');
+    })
+    .catch(err => alert(err.message));
+}
+
+function login(){
+  const email = loginEmail.value;
+  const password = loginPassword.value;
+
+  auth.signInWithEmailAndPassword(email, password)
+    .then(() => showPage('menu'))
+    .catch(err => alert(err.message));
+}
+
+auth.onAuthStateChanged(user => {
+  if(user){
+    showPage('menu');
+  } else {
+    showPage('login');
+  }
+});
+</script>
+
+</body>
+</html>
